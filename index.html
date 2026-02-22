@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-pt" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adoção Responsável - Filhote Shih Tzu</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'soft-beige': '#F9F6F2',
+                        'deep-green': '#2D5A27',
+                        'whatsapp-green': '#25D366',
+                        'accent-cream': '#FAF3E0',
+                        'kibon-red': '#E21A22',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #2D5A27;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        /* Caixa de termos ampliada e estilizada */
+        .terms-box::-webkit-scrollbar {
+            width: 8px;
+        }
+        .terms-box::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .terms-box::-webkit-scrollbar-thumb {
+            background: #2D5A27;
+            border-radius: 10px;
+        }
+        input:read-only {
+            background-color: #f8fafc;
+            cursor: not-allowed;
+            border-color: #e2e8f0;
+        }
+    </style>
+</head>
+<body class="bg-soft-beige font-sans text-gray-800 leading-relaxed">
+
+    <!-- 1. HEADER -->
+    <header class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-md">
+        <nav class="container mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showView('home')">
+                <i data-lucide="paw-print" class="text-deep-green fill-deep-green w-8 h-8"></i>
+                <span class="text-2xl font-bold text-deep-green tracking-tight">Adoção Responsável</span>
+            </div>
+            
+            <ul class="hidden md:flex space-x-10 font-bold text-gray-600 items-center">
+                <li><a href="#inicio" onclick="showView('home')" class="nav-link hover:text-deep-green transition-colors">Início</a></li>
+                <li><a href="#parceria" onclick="showView('home')" class="nav-link hover:text-deep-green transition-colors">Parceria Kibon</a></li>
+                <li><button onclick="showView('register')" class="bg-deep-green text-white px-8 py-3 rounded-2xl hover:bg-opacity-90 transition-all shadow-lg active:scale-95">Quero Adotar</button></li>
+            </ul>
+
+            <button class="md:hidden text-deep-green" id="menu-btn" aria-label="Menu">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- VIEW: HOME (Página Inicial) -->
+    <main id="home-view" class="transition-opacity duration-500">
+        <!-- 2. HERO SECTION AMPLIA -->
+        <section id="inicio" class="relative pt-40 pb-24 md:pt-56 md:pb-40">
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+                <div class="z-10 text-center md:text-left reveal active">
+                    <span class="inline-block px-5 py-2 mb-8 bg-accent-cream text-deep-green font-bold rounded-full text-sm uppercase tracking-[0.2em]">
+                        Filhote Fêmea Disponível
+                    </span>
+                    <h1 class="font-serif text-6xl md:text-8xl text-gray-900 mb-8 leading-tight">
+                        Shih Tzu <br> <span class="text-deep-green italic">43 Dias</span>
+                    </h1>
+                    <p class="text-2xl text-gray-600 mb-10 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                        Cachorrinha saudável, desmamada e com temperamento dócil. O processo de adoção é seguro e inclui suporte logístico exclusivo.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center md:justify-start">
+                        <button onclick="showView('register')" 
+                           class="inline-flex items-center justify-center gap-4 bg-deep-green hover:shadow-[0_20px_50px_rgba(45,90,39,0.3)] text-white font-black py-5 px-12 rounded-[2rem] transition-all hover:-translate-y-2 text-xl">
+                            <i data-lucide="clipboard-list" class="w-7 h-7"></i>
+                            Iniciar Cadastro Agora
+                        </button>
+                    </div>
+                </div>
+                <div class="relative reveal active">
+                    <div class="absolute -top-12 -right-12 w-80 h-80 bg-accent-cream rounded-full blur-[100px] opacity-70"></div>
+                    <div class="relative rounded-[4rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.15)] border-[12px] border-white transform hover:rotate-1 transition-transform duration-700">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=1000" 
+                             alt="" 
+                             class="w-full h-[600px] object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DETALHES DE CONFIANÇA -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="p-10 rounded-[3rem] bg-soft-beige border border-gray-100 reveal group hover:bg-white hover:shadow-xl transition-all">
+                    <div class="w-16 h-16 bg-deep-green/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="check-circle-2" class="text-deep-green w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-bold text-2xl mb-4 text-gray-900">Alimentação Sólida</h3>
+                    <p class="text-lg text-gray-600">Já realiza 4 refeições diárias de ração seca premium, garantindo autonomia e saúde digestiva.</p>
+                </div>
+                <div class="p-10 rounded-[3rem] bg-soft-beige border border-gray-100 reveal group hover:bg-white hover:shadow-xl transition-all">
+                    <div class="w-16 h-16 bg-deep-green/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="heart-pulse" class="text-deep-green w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-bold text-2xl mb-4 text-gray-900">Check-up Completo</h3>
+                    <p class="text-lg text-gray-600">Filhote ativa, dócil e examinada. Sem qualquer restrição de saúde ou sinais de apatia.</p>
+                </div>
+                <div class="p-10 rounded-[3rem] bg-soft-beige border border-gray-100 reveal group hover:bg-white hover:shadow-xl transition-all">
+                    <div class="w-16 h-16 bg-deep-green/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="truck" class="text-deep-green w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-bold text-2xl mb-4 text-gray-900">Rastreio em Tempo Real</h3>
+                    <p class="text-lg text-gray-600">A logística Kibon permite acompanhar a entrega em tempo real até a sua porta.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PARCERIA KIBON -->
+        <section id="parceria" class="py-24 bg-soft-beige">
+            <div class="container mx-auto px-6">
+                <div class="bg-white rounded-[4rem] p-10 md:p-20 border border-gray-100 shadow-2xl reveal">
+                    <div class="flex flex-col lg:flex-row items-center gap-16">
+                        <div class="w-full lg:w-1/3 flex flex-col items-center">
+                            <div class="w-48 h-48 bg-kibon-red rounded-full flex items-center justify-center text-white shadow-[0_20px_50px_rgba(226,26,34,0.4)] mb-6 transform -rotate-12">
+                                <span class="font-serif text-5xl font-bold italic tracking-tighter">Kibon</span>
+                            </div>
+                            <span class="text-kibon-red font-black tracking-[0.3em] uppercase text-sm">Parceiro Logístico</span>
+                        </div>
+                        <div class="w-full lg:w-2/3">
+                            <h2 class="font-serif text-5xl text-gray-900 mb-8 leading-tight">Infraestrutura de Entrega</h2>
+                            <p class="text-xl text-gray-700 mb-8 leading-relaxed">
+                                A nossa parceria estratégica com a <strong>Kibon</strong> garante que a filhote seja transportada num ambiente controlado, seguro e com prioridade máxima.
+                            </p>
+                            <div class="bg-accent-cream p-10 rounded-[2.5rem] border-l-[12px] border-kibon-red shadow-inner">
+                                <p class="text-gray-900 font-black text-3xl mb-3 uppercase tracking-tighter">Taxa de Entrega: R$ 100,00</p>
+                                <p class="text-gray-700 text-lg">O pagamento é fixo e deve ser efetuado via <strong>PIX no momento da receção</strong> do animal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- VIEW: REGISTER (Cadastro Ampliado) -->
+    <main id="register-view" class="hidden pt-40 pb-32 bg-soft-beige min-h-screen">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="bg-white rounded-[3.5rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.1)] p-10 md:p-16 border border-white">
+                <div class="mb-12 text-center">
+                    <div class="inline-flex items-center justify-center w-24 h-24 bg-deep-green text-white rounded-[2rem] mb-6 shadow-xl shadow-green-100">
+                        <i data-lucide="user-plus" class="w-12 h-12"></i>
+                    </div>
+                    <h2 class="font-serif text-4xl md:text-5xl text-gray-900 mb-4">Formulário de Adoção</h2>
+                    <p class="text-xl text-gray-500 max-w-md mx-auto">Registe os seus dados para gerar o código de rastreio e o certificado de adoção.</p>
+                </div>
+
+                <form id="adoption-form" class="space-y-10">
+                    <!-- Nome -->
+                    <div class="space-y-4">
+                        <label class="block text-lg font-black text-gray-800 ml-2 uppercase tracking-wide">Nome Completo do Adotante</label>
+                        <input type="text" id="user_name" required placeholder="Ex: Maria Silva Oliveira"
+                               class="w-full px-8 py-6 rounded-[2rem] border-2 border-gray-100 focus:border-deep-green focus:ring-[12px] focus:ring-deep-green/5 outline-none transition-all text-xl placeholder:text-gray-300">
+                    </div>
+
+                    <!-- CPF -->
+                    <div class="space-y-4">
+                        <label class="block text-lg font-black text-gray-800 ml-2 uppercase tracking-wide">CPF (Obrigatório para o Registro)</label>
+                        <input type="text" id="user_cpf" required placeholder="000.000.000-00"
+                               class="w-full px-8 py-6 rounded-[2rem] border-2 border-gray-100 focus:border-deep-green focus:ring-[12px] focus:ring-deep-green/5 outline-none transition-all text-xl placeholder:text-gray-300">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- CEP -->
+                        <div class="space-y-4">
+                            <label class="block text-lg font-black text-gray-800 ml-2 uppercase tracking-wide">CEP</label>
+                            <input type="text" id="user_cep" maxlength="8" required placeholder="Apenas números"
+                                   class="w-full px-8 py-6 rounded-[2rem] border-2 border-gray-100 focus:border-deep-green focus:ring-[12px] focus:ring-deep-green/5 outline-none transition-all text-xl placeholder:text-gray-300">
+                            <span id="cep-status" class="text-xs font-black uppercase tracking-widest ml-4"></span>
+                        </div>
+                        <!-- Número -->
+                        <div class="space-y-4">
+                            <label class="block text-lg font-black text-gray-800 ml-2 uppercase tracking-wide">Número</label>
+                            <input type="text" id="user_number" required placeholder="Nº da Residência"
+                                   class="w-full px-8 py-6 rounded-[2rem] border-2 border-gray-100 focus:border-deep-green focus:ring-[12px] focus:ring-deep-green/5 outline-none transition-all text-xl placeholder:text-gray-300">
+                        </div>
+                    </div>
+
+                    <!-- Endereço Automático Visual -->
+                    <div class="p-8 bg-soft-beige rounded-[3rem] space-y-5 border-2 border-white shadow-inner">
+                        <div class="grid grid-cols-1 gap-4">
+                            <input type="text" id="user_street" readonly placeholder="Rua / Avenida" class="w-full px-6 py-4 rounded-2xl border-none text-lg text-gray-600 font-medium">
+                            <div class="grid grid-cols-2 gap-4">
+                                <input type="text" id="user_neighborhood" readonly placeholder="Bairro" class="w-full px-6 py-4 rounded-2xl border-none text-lg text-gray-600 font-medium">
+                                <input type="text" id="user_city" readonly placeholder="Cidade" class="w-full px-6 py-4 rounded-2xl border-none text-lg text-gray-600 font-medium">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TERMOS DE RESPONSABILIDADE (AMPLIADOS) -->
+                    <div class="space-y-6 pt-6 border-t-2 border-gray-50">
+                        <h4 class="text-2xl font-serif text-center text-gray-900">Termo de Responsabilidade e Adoção</h4>
+                        <div class="terms-box h-80 overflow-y-auto p-10 bg-gray-50 rounded-[2.5rem] text-base text-gray-700 border-2 border-gray-100 leading-relaxed shadow-inner">
+                            <p class="font-black text-deep-green text-xl mb-6 uppercase tracking-tight">Compromisso do Adotante:</p>
+                            <div class="space-y-6">
+                                <div class="flex gap-4">
+                                    <span class="flex-shrink-0 w-8 h-8 bg-deep-green text-white rounded-full flex items-center justify-center font-bold">1</span>
+                                    <p>Declaro que tenho plena consciência de que um Shih Tzu pode viver até 15 anos e comprometo-me a dar assistência, amor e abrigo durante toda a sua vida.</p>
+                                </div>
+                                <div class="flex gap-4">
+                                    <span class="flex-shrink-0 w-8 h-8 bg-deep-green text-white rounded-full flex items-center justify-center font-bold">2</span>
+                                    <p>Assumo a responsabilidade de manter a vacinação em dia e realizar consultas veterinárias periódicas para garantir a saúde da filhote.</p>
+                                </div>
+                                <div class="flex gap-4">
+                                    <span class="flex-shrink-0 w-8 h-8 bg-deep-green text-white rounded-full flex items-center justify-center font-bold">3</span>
+                                    <p>Comprometo-me a não manter o animal acorrentado, isolado ou em locais sem a devida proteção contra sol e chuva.</p>
+                                </div>
+                                <div class="flex gap-4">
+                                    <span class="flex-shrink-0 w-8 h-8 bg-deep-green text-white rounded-full flex items-center justify-center font-bold">4</span>
+                                    <p>Aceito e confirmo o pagamento da taxa de transporte logístico no valor de <strong>R$ 100,00 (Cem Reais)</strong>, a ser pago via <strong>PIX</strong> diretamente no ato da entrega à equipa da Kibon.</p>
+                                </div>
+                                <div class="flex gap-4">
+                                    <span class="flex-shrink-0 w-8 h-8 bg-deep-green text-white rounded-full flex items-center justify-center font-bold">5</span>
+                                    <p>O preenchimento deste formulário atesta a veracidade das minhas informações para fins de registro no Registro Animal (RA).</p>
+                                </div>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-5 cursor-pointer p-6 bg-deep-green/5 rounded-3xl border-2 border-transparent hover:border-deep-green/20 transition-all">
+                            <input type="checkbox" id="terms_agree" required class="w-8 h-8 accent-deep-green flex-shrink-0">
+                            <span class="text-lg text-gray-800 font-bold leading-tight">Li, compreendo e aceito todos os termos acima para concluir a adoção.</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-whatsapp-green hover:bg-[#20bd5a] text-white font-black py-7 rounded-[2.5rem] shadow-2xl shadow-green-200 transition-all hover:-translate-y-2 active:scale-95 text-2xl flex items-center justify-center gap-4 group">
+                        <i data-lucide="check-circle" class="w-8 h-8 group-hover:scale-125 transition-transform"></i>
+                        FINALIZAR E SOLICITAR ENTREGA
+                    </button>
+                    
+                    <button type="button" onclick="showView('home')" class="w-full text-gray-400 text-sm font-black hover:text-gray-800 transition-colors uppercase tracking-[0.3em]">
+                        Voltar para a Página Inicial
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-white py-16 border-t-2 border-gray-50">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center gap-3 justify-center mb-6">
+                <i data-lucide="heart" class="text-deep-green w-8 h-8 fill-deep-green"></i>
+                <span class="text-2xl font-black text-gray-900 tracking-tighter uppercase">Adoção Responsável</span>
+            </div>
+            <p class="text-gray-400 text-lg italic max-w-md mx-auto">Garantindo que cada vida encontre um lar repleto de dignidade e amor.</p>
+            <div class="mt-10 pt-10 border-t border-gray-100 text-gray-300 text-xs font-bold uppercase tracking-widest">
+                © <span id="year"></span> — PARCERIA LOGÍSTICA KIBON — TODOS OS DIREITOS RESERVADOS
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar os ícones Lucide
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navegação entre Vistas
+        function showView(view) {
+            const home = document.getElementById('home-view');
+            const register = document.getElementById('register-view');
+            
+            if (view === 'register') {
+                home.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    home.classList.add('hidden');
+                    register.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 300);
+            } else {
+                register.classList.add('hidden');
+                home.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Sistema de CEP (ViaCEP)
+        const cepInput = document.getElementById('user_cep');
+        const status = document.getElementById('cep-status');
+
+        cepInput.addEventListener('input', (e) => {
+            const cep = e.target.value.replace(/\D/g, '');
+            if (cep.length === 8) {
+                status.textContent = 'A localizar...';
+                status.className = 'text-xs font-black uppercase text-deep-green ml-4 block mt-2';
+                
+                fetch(`https://viacep.com.br/ws/${cep}/json/`)
+                    .then(r => r.json())
+                    .then(data => {
+                        if (!data.erro) {
+                            document.getElementById('user_street').value = data.logradouro;
+                            document.getElementById('user_neighborhood').value = data.bairro;
+                            document.getElementById('user_city').value = data.localidade;
+                            status.textContent = 'Endereço Identificado ✅';
+                            document.getElementById('user_number').focus();
+                        } else {
+                            status.textContent = 'CEP Inválido ❌';
+                            status.className = 'text-xs font-black uppercase text-red-500 ml-4 block mt-2';
+                        }
+                    })
+                    .catch(() => status.textContent = 'Erro de Conexão');
+            }
+        });
+
+        // Submissão do Formulário para WhatsApp
+        document.getElementById('adoption-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                nome: document.getElementById('user_name').value,
+                cpf: document.getElementById('user_cpf').value,
+                cep: document.getElementById('user_cep').value,
+                rua: document.getElementById('user_street').value,
+                num: document.getElementById('user_number').value,
+                bairro: document.getElementById('user_neighborhood').value,
+                cidade: document.getElementById('user_city').value
+            };
+
+            const whatsappMsg = `🐾 *NOVO REGISTO DE ADOÇÃO FINALIZADO* 🐾\n\n` +
+                                `*DADOS DO RESPONSÁVEL:* \n` +
+                                `👤 Nome: ${formData.nome}\n` +
+                                `🆔 CPF: ${formData.cpf}\n\n` +
+                                `*LOCAL DE ENTREGA (RASTREIO):* \n` +
+                                `📍 CEP: ${formData.cep}\n` +
+                                `📍 End: ${formData.rua}, Nº ${formData.num}\n` +
+                                `📍 Bairro: ${formData.bairro}\n` +
+                                `📍 Cidade: ${formData.cidade}\n\n` +
+                                `✅ *TERMOS:* Aceitos e assinados digitalmente.\n` +
+                                `🚚 *LOGÍSTICA:* Parceria Kibon (R$ 100 via PIX na Entrega).\n\n` +
+                                `_Olá! Concluí o meu registo de adoção no site. Gostaria de receber as instruções para o rastreio da filhote Shih Tzu._`;
+
+            const finalUrl = `https://wa.me/5511954802338?text=${encodeURIComponent(whatsappMsg)}`;
+            window.open(finalUrl, '_blank');
+        });
+
+        // Observer para animações de entrada
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
